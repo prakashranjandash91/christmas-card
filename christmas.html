@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas 2026 🎄</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;overflow-x:hidden;
+ display:flex;align-items:center;justify-content:center;
+ font-family:Arial,sans-serif;color:white;text-align:center;
+ background:linear-gradient(180deg,#06132e,#123d50,#071c2b);
+ padding:20px;
+}
+.snow{
+ position:fixed;top:-20px;color:white;
+ pointer-events:none;z-index:1;
+ animation:fall linear infinite;
+}
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(360deg)}
+}
+.card{
+ position:relative;z-index:2;
+ width:100%;max-width:450px;padding:25px 20px;
+ border:1px solid #ffffff55;border-radius:25px;
+ background:#ffffff16;backdrop-filter:blur(10px);
+ box-shadow:0 0 35px #ffffff30;
+}
+h1{
+ color:#ffe28a;font-size:38px;
+ text-shadow:0 0 15px gold;
+ animation:glow 2s infinite alternate;
+}
+@keyframes glow{
+ to{text-shadow:0 0 30px #fff0a0}
+}
+.tree{
+ font-size:105px;
+ animation:swing 2s infinite ease-in-out;
+ filter:drop-shadow(0 0 15px #4cff91);
+}
+@keyframes swing{
+ 50%{transform:rotate(4deg)}
+}
+.santa{
+ font-size:45px;
+ animation:slide 3s infinite alternate ease-in-out;
+}
+@keyframes slide{
+ to{transform:translateX(35px)}
+}
+.message{
+ font-size:19px;line-height:1.7;
+ color:#fff5d8;
+}
+input{
+ width:90%;padding:13px;margin:12px;
+ border:0;border-radius:10px;font-size:16px;
+ text-align:center;
+}
+button{
+ padding:12px 18px;margin:6px;
+ border:0;border-radius:25px;
+ background:#d92d46;color:white;
+ font-size:15px;cursor:pointer;
+ transition:.3s;
+}
+button:hover{transform:scale(1.06);background:#ff5368}
+.music{background:#168f66}
+.gift{
+ font-size:35px;
+ animation:bounce 1.5s infinite;
+}
+@keyframes bounce{
+ 50%{transform:translateY(-10px)}
+}
+.footer{font-size:12px;color:#ddd;margin-top:20px}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="santa">🎅 🛷</div>
+
+<div class="tree">🎄</div>
+
+<h1>Merry Christmas!</h1>
+
+<div class="message" id="wish">
+Dear Friend ❤️<br>
+May your Christmas be filled with love,
+joy, peace and happiness! ✨
+</div>
+
+<input type="text" id="name"
+placeholder="Enter recipient's name">
+
+<br>
+
+<button onclick="updateWish()">
+✨ Change Name
+</button>
+
+<br>
+
+<button class="music" onclick="toggleMusic()" id="musicBtn">
+🎵 Play Christmas Music
+</button>
+
+<br>
+
+<button onclick="shareWish()">
+💌 Share on WhatsApp
+</button>
+
+<div class="gift">🎁 🎁 🎁</div>
+
+<div class="footer">
+Made with ❤️ | Christmas 2026
+</div>
+
+<div class="footer">
+Music: We Wish You a Merry Christmas
+</div>
+
+</div>
+
+<audio id="music" loop preload="none">
+<source src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Anonimo_-_We_Wish_You_a_Merry_Christmas.ogg" type="audio/ogg">
+</audio>
+
+<script>
+
+const music=document.getElementById("music");
+
+function updateWish(){
+ let name=document.getElementById("name").value.trim();
+ if(!name) name="Friend";
+
+ document.getElementById("wish").innerHTML=
+ `Dear <b>${escapeHTML(name)}</b> ❤️🎄<br>
+ May your Christmas be filled with love,
+ joy, peace and endless happiness! ✨
+ <br>God bless you! 🎁`;
+}
+
+function escapeHTML(s){
+ return s.replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;',
+ '"':'&quot;',"'":'&#39;'
+ })[c]);
+}
+
+async function toggleMusic(){
+ const btn=document.getElementById("musicBtn");
+
+ if(music.paused){
+  try{
+   await music.play();
+   btn.innerHTML="⏸ Pause Music";
+  }catch(e){
+   alert("Music could not load. Please check your internet connection.");
+  }
+ }else{
+  music.pause();
+  btn.innerHTML="🎵 Play Christmas Music";
+ }
+}
+
+function shareWish(){
+ let name=document.getElementById("name").value.trim()||"Friend";
+
+ let msg=`🎄 Merry Christmas ${name}! 🎅
+
+May your life be filled with love, happiness,
+peace and blessings! ❤️✨
+
+Wishing you a wonderful Christmas 2026! 🎁`;
+
+ window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank");
+}
+
+// Snow animation
+for(let i=0;i<70;i++){
+ let snow=document.createElement("div");
+ snow.className="snow";
+ snow.innerHTML="❄";
+
+ snow.style.left=Math.random()*100+"vw";
+ snow.style.animationDuration=(3+Math.random()*7)+"s";
+ snow.style.animationDelay=Math.random()*7+"s";
+ snow.style.fontSize=(10+Math.random()*18)+"px";
+
+ document.body.appendChild(snow);
+}
+
+</script>
+</body>
+</html>
